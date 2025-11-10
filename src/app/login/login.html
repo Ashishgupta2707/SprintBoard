@@ -1,0 +1,55 @@
+<div class="app-login-form">
+  @if(errorMessage){
+    <app-snackbar [errorMessage]="errorMessage"></app-snackbar>
+  }
+  <h2>{{isLogin ? 'Login Here.':'Register Here.'}}</h2>
+  @if(isLoading){
+    <app-loader></app-loader>
+  }@else{
+    <form [formGroup]="loginForm">
+      <div class="form-input">
+        <label>Email Address</label>
+        <input type="email" placeholder="Email address" formControlName="email" required email/>
+        <!-- @if(this.loginForm.get('email').touched && this.loginForm.get('email').invalid){
+          <div class="error">
+              @if(this.loginForm.get('email')?.errors?.['required']){
+                  <small>Email is required.</small>
+              }
+              @if(this.loginForm.get('email')?.errors?.['email']){
+                  <small>Enter a valid email address.</small>
+              }
+          </div>
+        } -->
+        
+      </div>
+      <div class="form-input">
+        <label>Password</label>
+        <input
+          type="password"
+          placeholder="Password"
+          formControlName="password"
+          required
+          minlength="3"
+        />
+        <!-- @if(this.loginForm.get('password').touched && this.loginForm.get('password').invalid){
+          <div class="error">
+              @if(this.loginForm.get('password')?.errors?.['required']){
+                  <small>Password is required.</small>
+              }
+              @if(this.loginForm.get('password')?.errors?.['minlength']){
+                  <small>Password must be at least 3 characters long.</small>
+              }
+          </div>
+        } -->
+      </div>
+      <button type="submit" class="app-login-btn" (click)="submit()">
+        {{isLogin ? 'Login':'Register'}}
+      </button>
+      <p>{{isLogin ? 'Do not have an accout yet?':'Already have an accout?'}}
+        <button class="app-toggle-btn" (click)="isLogin = !isLogin">{{isLogin ? 'Register Here.':'Login Here.'}}</button>
+      </p>
+    </form>
+  }
+
+  
+</div>
